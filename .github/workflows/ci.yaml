@@ -33,3 +33,14 @@ jobs:
       # 8. Execute tests
       - name: Run Python Tests
         run: pytest -v
+
+      # 9. Notify on Failure
+      - name: Notify on Failure
+        if: failure()
+        run: |
+          echo "BUILD FAILED!"
+          echo "Developer: $GITHUB_ACTOR"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Commit: $GITHUB_SHA"
+          echo "Check Actions logs for error details"
